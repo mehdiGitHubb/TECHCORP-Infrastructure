@@ -1,35 +1,63 @@
 # TECHCORP – Infrastructure informatique d'entreprise
 
-Projet pratique de conception, de déploiement et d'administration d'une infrastructure informatique d'entreprise virtualisée.
-
 ## Présentation du projet
 
-TECHCORP reproduit un environnement informatique d'entreprise intégrant la segmentation réseau, la sécurité, la gestion centralisée des utilisateurs et la supervision des serveurs.
+TECHCORP est un projet pratique de conception et de déploiement d'une infrastructure informatique virtualisée, reproduisant l'environnement d'une petite entreprise.
 
-## Architecture et technologies
+L'objectif est de mettre en place une architecture réseau sécurisée, une gestion centralisée des utilisateurs et des postes de travail, ainsi qu'une solution de supervision permettant de surveiller les équipements et les services informatiques.
 
-- **Virtualisation :** Oracle VM VirtualBox
-- **Pare-feu et réseau :** OPNsense, VLAN, routage, DHCP
-- **Systèmes Microsoft :** Windows Server, Active Directory, DNS
-- **Linux :** Ubuntu Server
-- **Supervision :** Zabbix 8.0
+## Architecture technique
+
+L'infrastructure repose sur plusieurs machines virtuelles déployées avec VirtualBox.
+
+- **OPNsense** : pare-feu, routage et segmentation réseau.
+- **Windows Server** : Active Directory, DNS et gestion centralisée des utilisateurs.
+- **Windows 11** : poste client intégré au domaine.
+- **Ubuntu Server** : serveur Linux hébergeant Zabbix.
+- **Zabbix 8.0** : supervision et surveillance de l'infrastructure.
+
+## Réseau et sécurité
+
+Le réseau comprend plusieurs segments correspondant aux différents services de l'entreprise :
+
+| Service | VLAN | Réseau |
+|---|---:|---|
+| Direction | 10 | 192.168.110.0/24 |
+| Ressources humaines | 20 | 192.168.120.0/24 |
+| Informatique | 30 | 192.168.130.0/24 |
+| Commercial | 40 | 192.168.140.0/24 |
+
+La segmentation est assurée par OPNsense, avec une gestion du trafic inter-VLAN à travers des règles de pare-feu.
+
+## Administration et supervision
+
+- Déploiement d'un domaine Active Directory : `techcorp.local`.
+- Organisation des utilisateurs et des groupes par service.
+- Intégration d'un poste Windows 11 au domaine.
+- Configuration des services réseau et DNS.
+- Installation et configuration de Zabbix 8.0.
+- Déploiement de l'agent Zabbix sur Windows Server.
+- Vérification de la communication entre le serveur Zabbix et l'agent Windows.
+
+## Résultats
+
+Les tests réalisés ont permis de vérifier :
+- Le fonctionnement de la segmentation réseau.
+- La communication entre les équipements.
+- L'intégration du poste client au domaine.
+- La communication entre Zabbix Server et l'agent Windows.
+- La remontée des données de supervision dans l'interface Zabbix.
+
+## Technologies utilisées
+
+VirtualBox · OPNsense · Windows Server · Active Directory · Windows 11 · Ubuntu Server · Zabbix 8.0 · DHCP · DNS · VLAN · TCP/IP
 
 ## Documentation du projet
 
-📄 [Consulter le portfolio technique TECHCORP (PDF)](./TECHCORP_Project_Portfolio.pdf)
+Le portfolio PDF présente l'architecture, les configurations réalisées, les technologies utilisées et les résultats des tests.
 
-## Principales réalisations
-
-- Déploiement d'un environnement multi-machines virtuelles.
-- Création et segmentation de réseaux départementaux avec VLAN.
-- Configuration des services Active Directory, DNS et DHCP.
-- Intégration d'un serveur Windows dans Zabbix.
-- Vérification de la communication entre le serveur de supervision et l'agent Windows.
-
-## Compétences développées
-
-Administration systèmes, réseaux, virtualisation, sécurité réseau, gestion des identités, supervision et dépannage.
+**[Consulter le portfolio complet (PDF)](docs/TECHCORP_Portfolio_FR.pdf)**
 
 ---
 
-*Projet personnel de laboratoire – TECHCORP.*
+Projet personnel de laboratoire – Infrastructure informatique et administration systèmes et réseaux.
