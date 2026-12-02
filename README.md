@@ -56,6 +56,20 @@ VirtualBox · OPNsense · Windows Server · Active Directory · Windows 11 · Ub
 
 Le portfolio PDF présente l'architecture, les configurations réalisées, les technologies utilisées et les résultats des tests.
 
+## Captures d'écran
+
+### 1. Environnement virtualisé – VirtualBox
+
+![Architecture VirtualBox](docs/architecture-virtualbox.png)
+
+### 2. Pare-feu et segmentation réseau – OPNsense
+
+![Tableau de bord OPNsense](docs/opnsense-dashboard.png)
+
+### 3. Gestion centralisée – Active Directory
+
+![Structure Active Directory](docs/active-directory-structure.png)
+
 **[Consulter le portfolio complet (PDF)](docs/TECHCORP_Portfolio_FR.pdf)**
 
 ---
